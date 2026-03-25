@@ -1,6 +1,6 @@
 {
     "snapshot_id": "snap_20240325_001",
-    "timestamp": "2026-03-25T15:44:17.369193",
+    "timestamp": "2026-03-25T18:06:32.257952",
     "data_points": [
         {
             "competitor_id": "comp_1",
@@ -43,7 +43,7 @@
             "source": {
                 "name": "Playwright Scraper",
                 "url": "https://compete-x.ai/pricing",
-                "timestamp": "2026-03-25T15:44:17.368812"
+                "timestamp": "2026-03-25T18:06:32.257107"
             },
             "metadata": {}
         },
@@ -103,7 +103,7 @@
             "source": {
                 "name": "Google Trends API",
                 "url": null,
-                "timestamp": "2026-03-25T15:44:17.369127"
+                "timestamp": "2026-03-25T18:06:32.257870"
             },
             "metadata": {}
         }
