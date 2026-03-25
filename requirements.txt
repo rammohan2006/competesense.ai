@@ -1,10 +1,23 @@
+# ── Person 1: Ingestion ──
 playwright
 beautifulsoup4
-pydantic
 requests
-python-dotenv
-langfuse
+
+# ── Person 2: Storage + Change Detection ──
+supabase
+sentence-transformers
+numpy
+scikit-learn
+
+# ── Person 3: Intelligence Layer ──
 openai
 groq
+
+# ── Core ──
 fastapi
 uvicorn
+pydantic
+python-dotenv
+
+# ── Observability ──
+langfuse

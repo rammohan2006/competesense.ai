@@ -1,6 +1,9 @@
 import json
+import os
 from datetime import datetime
 from backend.ingestion.normalizer import DataNormalizer
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 def generate_mock_normalized_data():
     normalizer = DataNormalizer()
@@ -51,9 +54,12 @@ def generate_mock_normalized_data():
         "data_points": data_points
     }
 
-    with open("/home/dell/competesense.ai/mock_data/normalized.json", "w") as f:
+    output_path = os.path.join(BASE_DIR, "mock_data", "normalized.json")
+    os.makedirs(os.path.dirname(output_path), exist_ok=True)
+    with open(output_path, "w") as f:
         json.dump(output, f, indent=4, default=json_serial)
 
 if __name__ == "__main__":
     generate_mock_normalized_data()
     print("Mock data generated at mock_data/normalized.json")
+
