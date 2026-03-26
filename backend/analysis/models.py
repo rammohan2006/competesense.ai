@@ -259,8 +259,8 @@ class AnalysisReport(BaseModel):
     my_company: str
     competitors_analyzed: List[str]
     insights: List[ScoredInsight]
-    trends: List[TrendOutput]
-    predictions: List[PredictionOutput]
+    trends: List[TrendOutput] = []       # kept for backwards compat but not used
+    predictions: List[PredictionOutput] = []  # kept for backwards compat but not used
     recommendations: List[RecommendationOutput]
     timestamp: datetime = Field(default_factory=datetime.utcnow)
 

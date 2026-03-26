@@ -17,10 +17,27 @@ from datetime import datetime
 from typing import List, Optional
 
 from dotenv import load_dotenv
-from openai import OpenAI
-from groq import Groq
 
-from backend.analysis.models import (
+# LLM clients — try importing each, skip if not installed
+try:
+    from google import genai  # pyre-ignore[21]
+    HAS_GEMINI = True
+except ImportError:
+    HAS_GEMINI = False
+
+try:
+    from openai import OpenAI  # pyre-ignore[21]
+    HAS_OPENAI = True
+except ImportError:
+    HAS_OPENAI = False
+
+try:
+    from groq import Groq  # pyre-ignore[21]
+    HAS_GROQ = True
+except ImportError:
+    HAS_GROQ = False
+
+from backend.analysis.models import (  # pyre-ignore[21]
     ChangeSet,
     Change,
     Evidence,
@@ -66,33 +83,43 @@ Return ONLY the JSON object. No extra text, no code fences."""
 
 
 # ──────────────────────────────────────────────
-#  LLM Client Abstraction
+#  LLM Client Abstraction (Gemini > OpenAI > Groq)
 # ──────────────────────────────────────────────
 
 class LLMClient:
-    """Thin wrapper that picks OpenAI or Groq based on available API keys."""
+    """Thin wrapper that picks Gemini, OpenAI, or Groq based on available API keys.
+    
+    Priority: GEMINI_API_KEY > OPENAI_API_KEY > GROQ_API_KEY
+    """
 
     def __init__(self):
         self.provider: Optional[str] = None
         self.client = None
+        self.model: str = ""
 
+        gemini_key = os.getenv("GEMINI_API_KEY")
         openai_key = os.getenv("OPENAI_API_KEY")
         groq_key = os.getenv("GROQ_API_KEY")
 
-        if openai_key:
+        if gemini_key and HAS_GEMINI:
+            self.client = genai.Client(api_key=gemini_key)
+            self.provider = "gemini"
+            self.model = os.getenv("GEMINI_MODEL", "gemini-2.0-flash")
+            logger.info("LLMClient: Using Gemini (%s)", self.model)
+        elif openai_key and HAS_OPENAI:
             self.client = OpenAI(api_key=openai_key)
             self.provider = "openai"
             self.model = os.getenv("OPENAI_MODEL", "gpt-4o")
             logger.info("LLMClient: Using OpenAI (%s)", self.model)
-        elif groq_key:
+        elif groq_key and HAS_GROQ:
             self.client = Groq(api_key=groq_key)
             self.provider = "groq"
             self.model = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
             logger.info("LLMClient: Using Groq (%s)", self.model)
         else:
             logger.warning(
-                "LLMClient: No OPENAI_API_KEY or GROQ_API_KEY found. "
-                "Set one in .env to enable LLM extraction."
+                "LLMClient: No API key found. "
+                "Set GEMINI_API_KEY, OPENAI_API_KEY, or GROQ_API_KEY in .env"
             )
 
     @property
@@ -101,15 +128,29 @@ class LLMClient:
 
     def chat(self, system: str, user: str, temperature: float = 0.2) -> str:
         """Send a chat completion request and return the assistant message content."""
-        response = self.client.chat.completions.create(
-            model=self.model,
-            messages=[
-                {"role": "system", "content": system},
-                {"role": "user", "content": user},
-            ],
-            temperature=temperature,
-        )
-        return response.choices[0].message.content.strip()
+        if self.provider == "gemini":
+            # Gemini uses a combined prompt (system + user)
+            combined_prompt = f"{system}\n\n---\n\n{user}"
+            response = self.client.models.generate_content(
+                model=self.model,
+                contents=combined_prompt,
+                config={
+                    "temperature": temperature,
+                    "max_output_tokens": 1024,
+                },
+            )
+            return response.text.strip()
+        else:
+            # OpenAI / Groq share the same chat completions API
+            response = self.client.chat.completions.create(
+                model=self.model,
+                messages=[
+                    {"role": "system", "content": system},
+                    {"role": "user", "content": user},
+                ],
+                temperature=temperature,
+            )
+            return response.choices[0].message.content.strip()
 
 
 # ──────────────────────────────────────────────

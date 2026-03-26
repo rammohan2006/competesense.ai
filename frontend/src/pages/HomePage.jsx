@@ -75,8 +75,8 @@ function HomePage() {
                 </p>
 
                 <div className="model-info">
-                    <span className="model-badge">🧠 Hybrid ML</span>
-                    <span>Rule-based NLP + Keyword Clustering | Optional: Llama 3.3 70B / GPT-4o via API</span>
+                    <span className="model-badge">🧠 Gemini AI</span>
+                    <span>Gemini 2.0 Flash | Web Scraping + News API + Review API</span>
                 </div>
 
                 <form onSubmit={handleScrape}>

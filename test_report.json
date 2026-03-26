@@ -1,0 +1,114 @@
+{
+  "my_company": "TestCorp",
+  "competitors_analyzed": [
+    "Stripe"
+  ],
+  "insights": [
+    {
+      "insight_id": "ins_f052bb91",
+      "company": "Stripe",
+      "type": "positioning_shift",
+      "insight": "Stripe positions itself with the headline: \"Financial infrastructure to grow your revenue.Accept payments, offer financial services and implement custom revenue models \u2013 from your first transaction to your billionth.\". Their subheadlines emphasize: Flexible solutions for every business model.; Accept and optimise payments globally \u2013 online and in person; Enable any billing model; Monetise through agentic commerce; Create a card issuing programme. This messaging focuses on their core value proposition to prospective customers.",
+      "evidence": [],
+      "novelty": 0.8,
+      "frequency": 0.0,
+      "impact": 0.8,
+      "source_weight": 0.7,
+      "final_score": 0.75
+    },
+    {
+      "insight_id": "ins_7875e996",
+      "company": "Stripe",
+      "type": "feature_change",
+      "insight": "Stripe currently highlights 9 key features on their website: Lovable grows into a vibe-coding juggernaut with Stripe.Read Lovable's story; Runway protects developer time with no-code solutions from Stripe.Read Runway's story; Supabase delivers its backend-as-a-. These capabilities define their competitive positioning in the market.",
+      "evidence": [],
+      "novelty": 0.7,
+      "frequency": 0.0,
+      "impact": 0.7,
+      "source_weight": 0.7,
+      "final_score": 0.7
+    },
+    {
+      "insight_id": "ins_f3fb99d0",
+      "company": "Stripe",
+      "type": "pricing_change",
+      "insight": "Stripe's current pricing structure: Plan: $1.9; Plan: $5; Plan: $3; Plan: $40. Their CTAs (Request an invite; Stripe for startups; Get started; Start now) suggest their conversion strategy and target customer segment.",
+      "evidence": [],
+      "novelty": 0.8,
+      "frequency": 0.0,
+      "impact": 0.85,
+      "source_weight": 0.7,
+      "final_score": 0.78
+    },
+    {
+      "insight_id": "ins_3b9550c3",
+      "company": "Stripe",
+      "type": "positioning_shift",
+      "insight": "Recent news coverage of Stripe: 1. [2026-03-24T14:46:08Z] Pistons' Jalen Duren: Perfect from charity stripe Tuesday; 2. [2026-03-24T09:03:10Z] Ex Stripe CTO David Singleton and Dreamer team join Meta; 3. [2026-03-24T03:08:51Z] Meta hires former Google, Stripe executives behind AI startup Dreamer. Meanwhile their website emphasizes: \"Financial infrastructure to grow your revenue.Accept payments, offer financial services and implement custom revenue models \u2013 from your first transaction to your billionth.\". The contrast between public coverage and self-positioning reveals their strategic priorities.",
+      "evidence": [],
+      "novelty": 0.9,
+      "frequency": 0.0,
+      "impact": 0.8,
+      "source_weight": 0.6,
+      "final_score": 0.72
+    },
+    {
+      "insight_id": "ins_b0030eca",
+      "company": "Stripe",
+      "type": "feature_change",
+      "insight": "Stripe's value propositions center on: Grow your business with the most comprehensive set of payments and financial tools.; Create a card issuing programme; Access borderless money movement with stablecoins and crypto; Embed payments in yo. Their social proof (Powering businesses of all sizes.) reinforces these claims. This combination targets enterprise-level decision makers seeking validated solutions.",
+      "evidence": [],
+      "novelty": 0.7,
+      "frequency": 0.0,
+      "impact": 0.75,
+      "source_weight": 0.7,
+      "final_score": 0.72
+    }
+  ],
+  "trends": [],
+  "predictions": [],
+  "recommendations": [
+    {
+      "recommendation_id": "rec_0aeda0de",
+      "recommendation": "Conduct a positioning audit comparing TestCorp's messaging against Stripe's current positioning to identify differentiation gaps.",
+      "reason": "Competitors are actively positioning with messaging like: \"Stripe positions itself with the headline: \"Financial infrastructure to grow your revenue.Accept payments, offer financial services and implement cust...\". Understanding these signals helps TestCorp refine its own value proposition.",
+      "based_on": [
+        "ins_f052bb91",
+        "ins_3b9550c3"
+      ],
+      "priority": 0.85
+    },
+    {
+      "recommendation_id": "rec_7323b782",
+      "recommendation": "Review TestCorp's pricing strategy in light of competitor pricing signals to ensure competitive positioning.",
+      "reason": "Pricing intelligence: Stripe's current pricing structure: Plan: $1.9; Plan: $5; Plan: $3; Plan: $40. Their CTAs (Request an invite; Stripe for startups; Get started; Start . This data should inform TestCorp's pricing decisions.",
+      "based_on": [
+        "ins_f3fb99d0"
+      ],
+      "priority": 0.8
+    },
+    {
+      "recommendation_id": "rec_2c85ff32",
+      "recommendation": "Map TestCorp's feature set against Stripe's capabilities to identify feature parity gaps and innovation opportunities.",
+      "reason": "Competitive feature analysis reveals: Stripe currently highlights 9 key features on their website: Lovable grows into a vibe-coding juggernaut with Stripe.Read Lovable's story; Runway prot. Identifying gaps ensures TestCorp stays competitive.",
+      "based_on": [
+        "ins_7875e996",
+        "ins_b0030eca"
+      ],
+      "priority": 0.75
+    },
+    {
+      "recommendation_id": "rec_153652ee",
+      "recommendation": "Set up automated weekly monitoring of Stripe to track positioning, pricing, and feature changes over time.",
+      "reason": "This analysis captured 5 competitive signals. Continuous monitoring will detect future changes early, giving TestCorp a strategic advantage.",
+      "based_on": [
+        "ins_f052bb91",
+        "ins_7875e996",
+        "ins_f3fb99d0"
+      ],
+      "priority": 0.7
+    }
+  ],
+  "timestamp": "2026-03-26T01:06:08.599778Z",
+  "report_id": "378da13efad2"
+}
